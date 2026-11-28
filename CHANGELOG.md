@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (Computers & Operations Research version)
+- New `phase131/`: best-first AO* baseline (exact; verified on 15,000 models), benchmark on the Table 2/6 instance
+  families, deterministic expansion replay, summary statistics (manuscript Section 7.5, Table 7).
+- Incremental AO* (same established reuse as MBR) verified on 16,000 updates; five-solver runs give manuscript Table 7:
+  MBR 1.31–1.82× faster than incremental AO* and 2.03–4.59× faster than fresh AO* in every sequence/stream.
+
 ## 1.5.0-IJAR (8 Nov 2026) — figures
 - New `figures/`: deterministic scripts for Figures 1–5 (model example solved by an independent exhaustive solver;
   update-step diagram; synthetic scaling; certificate isolation; case-study cost vs deadline). The script asserts

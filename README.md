@@ -26,6 +26,7 @@ Repository URL: https://github.com/Dr-Bashar-Uni-Hub/SCOPE-R
 | `phase129/` | Lazy structural certificate: four-variant benchmark, correctness tests, verdict (not a reliable improvement over no certificate on real data). |
 | `phase130/` | Feasibility investigation of minimal recomputation regions after non-monotone updates: verified counterexamples; verdict in `docs/PHASE130_FEASIBILITY.md`. |
 | `figures/` | `make_figures.py` regenerates Figures 1–5 (PNG 300 dpi + vector PDF) from the released data and solvers; `fig_instance.py` defines the Figure 1 instance. |
+| `phase131/` | Best-first AO* baseline: exact solver, verification, benchmark on the Table 2/6 instance families, results (manuscript Section 7.5, Table 7). |
 | `scripts/` | One-command smoke test, verification suite and full benchmark commands. |
 
 ## Quick start

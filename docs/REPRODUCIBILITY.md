@@ -9,6 +9,7 @@
 | Tables 5–6 (Section 7.4) | `phase124/` | `bash scripts/smoke_test.sh`; `python phase124/analyze_heart.py heart_D12_overlap heart_D16_overlap` |
 | Section 5 instances | `phase130/counterexamples.py` | `python phase130/counterexamples.py` |
 | Figures 1–5 | `figures/out/*.png`, `*.pdf`, `fig5_data.csv` | `python figures/make_figures.py` (asserts Table 5 values and the Figure 1 policy values) |
+| Table 7 / Section 7.5 (fresh and incremental AO*) | `phase131/results/aostar_summary_5solver.csv`, `aostar_expansions_*.csv` | see `phase131/README.md` |
 | Appendix A (Proposition H) | `docs/PROPOSITION_H.md`; `phase128/propH_audit.py`; `phase129/test_huffman_definition.py` | as named |
 | Correctness counts (Section 7.1) | `phase123/test_*.py`, `phase128/test_edge_cases.py`, `phase129/test_lazy.py`, `phase122/fuzz/` | `bash scripts/run_verification.sh` |
 

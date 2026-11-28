@@ -24,3 +24,8 @@ python3 test_lazy.py feasible 60 129004
 python3 test_huffman_definition.py
 cd "$ROOT/phase130"
 python3 counterexamples.py
+cd "$ROOT/phase131"
+python3 test_aostar.py 131001 300
+python3 test_aostar.py 131002 300
+python3 test_iaostar.py 131101 200 mixed
+python3 test_iaostar.py 131102 200 feasible
