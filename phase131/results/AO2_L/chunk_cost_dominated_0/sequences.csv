@@ -1,0 +1,2 @@
+tag,n,m,regime,seed,steps,mbr_total_ns,bnb_total_ns,aostar_total_ns,iaostar_total_ns,exh_total_ns
+AO2_L,20,28,cost_dominated,0,24,134365208,296852682,266117473,168287550,3341352270

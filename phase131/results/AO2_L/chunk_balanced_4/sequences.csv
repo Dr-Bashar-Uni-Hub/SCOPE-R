@@ -1,0 +1,2 @@
+tag,n,m,regime,seed,steps,mbr_total_ns,bnb_total_ns,aostar_total_ns,iaostar_total_ns,exh_total_ns
+AO2_L,20,28,balanced,4,24,45314109,107868295,122608668,74677902,3643423424
