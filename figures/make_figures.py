@@ -36,21 +36,28 @@ def fig1():
     import fig_instance as fi
     p = fi.model(3); V, term = fi.solve(p)
     assert abs(V(63, 0)[0] - 7.0) < 1e-12 and abs(fi.solve(fi.model(4))[0](63, 0)[0] - 3.5) < 1e-12
-    fig, ax = plt.subplots(figsize=(7.2, 4.0)); ax.set_xlim(0, 10); ax.set_ylim(0.85, 6.25); ax.axis('off')
-    tbl = ('Hypotheses and acceptable actions (D = discharge, M = monitor, T = treat)\n'
-           'h1:{D}  h2:{D,M}  h3:{M}  h4:{M,T}  h5:{T}  h6:{T}\n'
-           'Tests (cost, delay): history (1, 1)   blood (5, 3)   stress (8, 1; unsafe for h3)   imaging (12, 2);   deadline D = 3')
-    ax.text(5, 5.85, tbl, ha='center', va='center', fontsize=7.6, bbox=dict(fc='#F2F2F2', ec='#BBBBBB', pad=4))
-    box(ax, 5, 4.55, 3.4, 0.62, 'B = {h1,…,h6},  t = 0\nV = 7.0   →  test: history (cost 1)')
-    box(ax, 2.75, 3.0, 4.3, 0.62, 'B = {h1,h2,h3},  t = 1\nV = 12.0   →  test: imaging (cost 12)')
-    box(ax, 7.6, 3.0, 2.6, 0.62, 'B = {h4,h5,h6},  t = 1\nterminal: ⋂A = {T}', fc='#E3F1E3')
-    box(ax, 0.95, 1.35, 1.8, 0.62, 'B = {h1},  t = 3\nterminal: {D}', fc='#E3F1E3')
-    box(ax, 3.55, 1.35, 3.2, 0.62, 'B = {h2,h3},  t = 3\nterminal: {D,M} ∩ {M} = {M}', fc='#E3F1E3')
-    arrow(ax, 4.4, 4.24, 3.0, 3.31, 'outcome 0', off=(-0.35, 0.05)); arrow(ax, 5.6, 4.24, 7.3, 3.31, 'outcome 1', off=(0.35, 0.05))
-    arrow(ax, 2.2, 2.69, 1.1, 1.66, '0', off=(-0.15, 0)); arrow(ax, 3.2, 2.69, 3.55, 1.66, '1', off=(0.2, 0))
-    ax.text(7.95, 1.6, 'Excluded at {h1,h2,h3}, t = 1:\n• blood (cost 5): 1 + 3 > D — deadline\n• stress (cost 8): unsafe for h3 — safety\n'
-            'With D = 4, blood becomes admissible\nand V drops from 7.0 to 3.5.', fontsize=7.2, va='center', ha='center',
-            bbox=dict(fc='#FFF4E5', ec=C_PROP, pad=4))
+    with plt.rc_context({'mathtext.fontset': 'dejavusans'}):
+        fig, ax = plt.subplots(figsize=(7.6, 4.6)); ax.set_xlim(-0.45, 10.3); ax.set_ylim(0.75, 6.55); ax.axis('off')
+        tbl = ('Hypotheses $w$ and acceptable actions $A(w)$   (dis = discharge, mon = monitor, trt = treat)\n'
+               r'$A(h_1)=\{\mathrm{dis}\}$   $A(h_2)=\{\mathrm{dis},\mathrm{mon}\}$   $A(h_3)=\{\mathrm{mon}\}$   '
+               r'$A(h_4)=\{\mathrm{mon},\mathrm{trt}\}$   $A(h_5)=A(h_6)=\{\mathrm{trt}\}$' '\n'
+               r'Tests $s$ with $(c_s,\tau_s)$:  history $(1,1)$   blood $(5,3)$   stress $(8,1)$, $h_3\notin\mathrm{Safe}_{\mathrm{stress}}$'
+               r'   imaging $(12,2)$;   deadline $D=3$')
+        ax.text(5, 6.05, tbl, ha='center', va='center', fontsize=7.6, linespacing=1.6, bbox=dict(fc='#F2F2F2', ec='#BBBBBB', pad=4))
+        box(ax, 5, 4.6, 5.0, 0.78, r'$B=\{h_1,\ldots,h_6\},\ t=0$' '\n'
+            r'$V(B,0)=1+\frac{1}{2}\cdot 12.0+\frac{1}{2}\cdot 0=7.0$   (test: history)')
+        box(ax, 2.55, 3.0, 4.95, 0.78, r'$B=\{h_1,h_2,h_3\},\ t=1$' '\n'
+            r'$V(B,1)=12+\frac{1}{3}\cdot 0+\frac{2}{3}\cdot 0=12.0$   (test: imaging)')
+        box(ax, 7.95, 3.0, 3.9, 0.78, r'$B=\{h_4,h_5,h_6\},\ t=1$' '\n' r'terminal: $A(h_4)\cap A(h_5)\cap A(h_6)=\{\mathrm{trt}\}$', fc='#E3F1E3')
+        box(ax, 0.75, 1.3, 2.35, 0.78, r'$B=\{h_1\},\ t=3$' '\n' r'terminal: $A(h_1)=\{\mathrm{dis}\}$', fc='#E3F1E3')
+        box(ax, 4.0, 1.3, 3.5, 0.78, r'$B=\{h_2,h_3\},\ t=3$' '\n' r'terminal: $A(h_2)\cap A(h_3)=\{\mathrm{mon}\}$', fc='#E3F1E3')
+        arrow(ax, 4.2, 4.2, 3.0, 3.4, '$y=0$', off=(-0.3, 0.05)); arrow(ax, 5.8, 4.2, 7.7, 3.4, '$y=1$', off=(0.3, 0.05))
+        arrow(ax, 2.0, 2.6, 0.95, 1.7, '$y=0$', off=(-0.3, 0)); arrow(ax, 3.1, 2.6, 3.75, 1.7, '$y=1$', off=(0.3, 0))
+        ax.text(8.15, 1.4, r'Excluded at $(\{h_1,h_2,h_3\},1)$ by (2):' '\n'
+                r'blood: $t+\tau_{\mathrm{blood}}=1+3>D$  (deadline)' '\n'
+                r'stress: $h_3\in B$, $h_3\notin\mathrm{Safe}_{\mathrm{stress}}$  (safety)' '\n'
+                r'With $D=4$, blood is admissible and' '\n' r'$V(W,0)$ falls from $7.0$ to $3.5$.', fontsize=7.2, va='center', ha='center',
+                linespacing=1.5, bbox=dict(fc='#FFF4E5', ec=C_PROP, pad=4))
     save(fig, 'fig1_model_example')
 
 # ---------------- Figure 2 ----------------
@@ -60,7 +67,7 @@ def fig2():
     box(ax, 4.95, 6.3, 2.9, 0.65, 'Classify the update\n(Table 1)', fc='#F2F2F2')
     arrow(ax, 2.8, 6.3, 3.5, 6.3)
     rows = [(5.05, 'World-local, w ∉ B', 'Keep exact values and bounds unchanged\n(Lemma 1, locality)', C_EST),
-            (3.85, 'Tightening', 'Old values → lower bounds (Lemma 2)\nUntouched sub-policies remain exact (Lemma 3),\nchecked eagerly or lazily; structural cases proposed', C_PROP),
+            (3.85, 'Tightening', 'Old values → lower bounds (Lemma 3)\nUntouched sub-policies remain exact (Lemma 6),\nchecked eagerly or lazily; structural cases proposed', C_PROP),
             (2.65, 'Cost decrease by δ', 'Old values − δ → lower bounds\n(Lemma 4)', C_EST),
             (1.55, 'Outcome change /\nother loosening', 'Discard affected entries\n(no general certificate exists: Section 5)', C_NEU)]
     xb, xc, xa, wc, wa = 0.35, 2.0, 6.45, 2.6, 5.0
@@ -136,7 +143,7 @@ def fig5():
     assert abs(check[12] - 102.11) < 0.01 and abs(check[16] - 85.13) < 0.01 and abs(check[20] - 76.17) < 0.01 and abs(check[40] - 68.50) < 0.01
     assert abs(dict(zip(Ds, res['binary']))[16] - 122.59) < 0.01
     fig, ax = plt.subplots(figsize=(5.2, 3.3))
-    for reg, lab, col, mk in (('overlap', 'overlapping regions {D,M}/{M,T}/{T}', C_EST, 'o'), ('binary', 'binary regions {D}/{T}', C_PROP, 's')):
+    for reg, lab, col, mk in (('overlap', 'overlapping regions {dis,mon}/{mon,trt}/{trt}', C_EST, 'o'), ('binary', 'binary regions {dis}/{trt}', C_PROP, 's')):
         xs = [D / 2 for D, v in zip(Ds, res[reg]) if v < INF]; vs = [v for v in res[reg] if v < INF]
         ax.plot(xs, vs, marker=mk, ms=3.5, color=col, lw=1.2, label=lab)
         first = xs[0]; ax.axvline(first, color=col, lw=0.6, ls=':')
