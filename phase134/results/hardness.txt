@@ -1,0 +1,1 @@
+instances 5000 single-entry steps 81078 every intermediate feasible; start value (n-1)(n+2)/(2n) confirmed; final value = original optimum: PASS

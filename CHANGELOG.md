@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0 (8 Dec 2026) — FPR-11–FPR-20 recovery campaign; AMAI manuscript: strengthened Proposition 6, Remark 1, Section 7.7
+- New `phase134/`: falsification-first evaluation of proposed contributions; decisions in `phase134/README.md`.
+- GO: unit-cost, feasible-to-feasible reoptimization hardness (Turing reduction; chain verified on 5,000
+  instances); residual-cost theorem as a strengthening of Proposition 7, valid only with cache time t' <= t
+  or deadline slack (20,816 violations otherwise).
+- NO-GO: fractional packing / dual ceiling (LP rarely beats greedy), strict-dominance family (Huffman bound
+  is exact there), natural descendant packing (0.4–1.8% fewer expansions, 15–27% slower), MBR-G (12.5–18.6%
+  fewer expansions but 12–47% slower, worsening with size), ARC (identical to the existing Bellman action bound).
+
+## 1.2.0 (8 Dec 2026) — Annals of Mathematics and Artificial Intelligence version
+- New `phase132/`: subset monotonicity |S|V(S,t) <= |B|V(B,t) (manuscript Proposition 7) checked over all states of
+  400 random models (716,925 pairs, no violation, 100,906 with equality); exact variant `MBRDel` using the deletion
+  bound after world-local updates, verified on 20,000 updates (757 feasibility transitions, 3,310 exact-rational
+  checks). Probe: expansions change by -2.7% to +0.3%, updates 23-49% slower; subset states are cached in only
+  4.7% of lookups. Negative result; not used in MBR.
+- New `phase133/`: STAMP avionics sample system (ARINC Research 1985) — encoding reproduces the three published fault
+  trees and their printed statistics; exact optima dominate the published cost- and time-weighted trees; redesign
+  (deleting T5 certified with 0 expansions); 1,200 replanning events (5,630 single-element updates), all exact.
+- `figures/make_figures.py`: Figure 1 redrawn with typeset notation; Figure 2 lemma numbers follow the manuscript.
+
 ## 1.1.0 (Computers & Operations Research version)
 - New `phase131/`: best-first AO* baseline (exact; verified on 15,000 models), benchmark on the Table 2/6 instance
   families, deterministic expansion replay, summary statistics (manuscript Section 7.5, Table 7).

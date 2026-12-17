@@ -29,3 +29,17 @@ python3 test_aostar.py 131001 300
 python3 test_aostar.py 131002 300
 python3 test_iaostar.py 131101 200 mixed
 python3 test_iaostar.py 131102 200 feasible
+cd "$ROOT/phase132"
+python3 test_subset.py 132001 400
+python3 test_del.py 132101 250 mixed
+python3 test_del.py 132201 250 outcome
+cd "$ROOT/phase133"
+python3 check_trees.py
+python3 exact.py
+python3 replan.py
+cd "$ROOT/phase134"
+python3 hardness_check.py 134002 5000
+python3 bounds_check.py 134101 60
+python3 dominance_family.py
+python3 test_pack.py 134201 250 outcome
+python3 test_g.py 134302 250 mixed
